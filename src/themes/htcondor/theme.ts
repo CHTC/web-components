@@ -111,6 +111,10 @@ const theme = createBaseTheme({
     MuiCssBaseline: {
       styleOverrides: (theme: Theme) => ({
         html: {
+          // The browser's own text rendering, rather than CssBaseline's
+          // antialiased smoothing, which thins the light body face.
+          WebkitFontSmoothing: "auto",
+          MozOsxFontSmoothing: "auto",
           fontSize: 14,
           [up(BREAKPOINTS.md)]: {fontSize: 16},
           [up(BREAKPOINTS.xl)]: {fontSize: 18},
@@ -201,7 +205,8 @@ const theme = createBaseTheme({
       },
       styleOverrides: {
         root: {
-          minWidth: 0,
+          minWidth: "auto",
+          textAlign: "center",
           border: "1px solid transparent",
           borderRadius: "0.25rem",
           padding: "0.375rem 0.75rem",

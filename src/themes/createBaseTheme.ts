@@ -21,6 +21,10 @@ interface BaseThemeConfig {
   typography?: ThemeOptions["typography"];
   /** Extra component overrides merged on top of the shared MuiLink default. */
   components?: ThemeOptions["components"];
+  /** Breakpoint values; MUI's defaults when left out. */
+  breakpoints?: ThemeOptions["breakpoints"];
+  /** Spacing unit or function; MUI's 8px when left out. */
+  spacing?: ThemeOptions["spacing"];
 }
 
 /**
@@ -34,6 +38,8 @@ export function createBaseTheme({
   bodyFontFamily,
   typography,
   components,
+  breakpoints,
+  spacing,
 }: BaseThemeConfig): Theme {
   const heading = (fontWeight: number) =>
     headingFontFamily ? {fontFamily: headingFontFamily, fontWeight} : {fontWeight};
@@ -41,6 +47,8 @@ export function createBaseTheme({
   return responsiveFontSizes(
     createTheme({
       palette,
+      ...(breakpoints ? {breakpoints} : {}),
+      ...(spacing !== undefined ? {spacing} : {}),
       typography: {
         h1: heading(500),
         h2: heading(500),

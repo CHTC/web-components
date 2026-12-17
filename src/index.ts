@@ -48,6 +48,16 @@ export {
 export { default as TimeBar } from "./TimeBar";
 export * from "./TimeBar";
 export { default as TopStyledBlock } from "./TopStyledBlock";
+export {
+  default as MegaMenuHeader,
+  MegaMenuColumn,
+  type MegaMenuColumnProps,
+  type MegaMenuHeaderProps,
+  type MegaMenuItem,
+  type MegaMenuGroup,
+  type MegaMenuLink,
+} from "./MegaMenuHeader";
+export { default as SubpageHeader, type SubpageHeaderProps } from "./SubpageHeader";
 export * from "./UW";
 
 export type { Website } from "./types";

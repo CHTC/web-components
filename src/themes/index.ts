@@ -7,3 +7,5 @@ export {default as chtcTheme} from './chtc';
 export {fonts as pelicanFonts, poppins as pelicanFont} from './pelican/fonts';
 export {fonts as osgFonts} from './osg/fonts';
 export {fonts as chtcFonts, rhd as chtcDisplayFont, rht as chtcTextFont} from './chtc/fonts';
+export {default as htcondorTheme, HTCONDOR_RED, HTCONDOR_CHARCOAL, HTCONDOR_TEXT} from './htcondor';
+export {fonts as htcondorFonts} from './htcondor/fonts';

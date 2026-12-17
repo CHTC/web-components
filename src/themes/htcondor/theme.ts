@@ -4,6 +4,7 @@ import Link from "next/link";
 import {alpha, type Theme} from "@mui/material/styles";
 
 import {createBaseTheme} from "../createBaseTheme";
+import {bootstrapUtilities} from "./bootstrapUtilities";
 
 /** The HTCondor red: the bird in the logo, links on hover, accent rules. */
 export const HTCONDOR_RED = "#d31145";
@@ -47,14 +48,24 @@ const HEADING_FONT = [
 /** Body copy uses the light Helvetica Neue face where the system has it. */
 const BODY_FONT = "\"HelveticaNeue-Light\",\"Helvetica Neue Light\"";
 
-const heading = (fontSize: string) => ({
+const up = (px: number) => `@media (min-width:${px}px)`;
+
+/**
+ * A heading variant at Bootstrap's size. With `rfs`, the size follows
+ * Bootstrap's responsive font sizes: `calc(<base> + <vw>)` below the `xl`
+ * breakpoint and the fixed `fontSize` from there up.
+ */
+const heading = (fontSize: string, rfs?: {base: string; vw: string}) => ({
   fontFamily: HEADING_FONT,
   fontWeight: 500,
-  fontSize,
   lineHeight: 1.2,
+  ...(rfs
+    ? {
+      fontSize: `calc(${rfs.base} + ${rfs.vw})`,
+      [up(BREAKPOINTS.xl)]: {fontSize},
+    }
+    : {fontSize}),
 });
-
-const up = (px: number) => `@media (min-width:${px}px)`;
 
 /**
  * The HTCondor theme: charcoal primary, red secondary, Helvetica Neue
@@ -84,11 +95,12 @@ const theme = createBaseTheme({
     divider: alpha(HTCONDOR_TEXT, 0.25),
   },
   bodyFontFamily: BODY_FONT,
+  responsiveFontSizes: false,
   typography: {
-    h1: heading("2.5rem"),
-    h2: heading("2rem"),
-    h3: heading("1.75rem"),
-    h4: heading("1.5rem"),
+    h1: heading("2.5rem", {base: "1.375rem", vw: "1.5vw"}),
+    h2: heading("2rem", {base: "1.325rem", vw: "0.9vw"}),
+    h3: heading("1.75rem", {base: "1.3rem", vw: "0.6vw"}),
+    h4: heading("1.5rem", {base: "1.275rem", vw: "0.3vw"}),
     h5: heading("1.25rem"),
     h6: heading("1rem"),
     body1: {fontSize: "1rem", lineHeight: 1.5},
@@ -113,6 +125,10 @@ const theme = createBaseTheme({
         ":where(a:hover)": {
           color: HTCONDOR_RED,
         },
+        ":where(a:not([href]):not([class]), a:not([href]):not([class]):hover)": {
+          color: "inherit",
+          textDecoration: "none",
+        },
         ":where(p)": {marginTop: 0, marginBottom: "1rem"},
         ":where(h1, h2, h3, h4, h5, h6)": {marginTop: 0, marginBottom: "0.5rem"},
         ":where(h1)": theme.typography.h1,
@@ -122,8 +138,24 @@ const theme = createBaseTheme({
         ":where(h5)": theme.typography.h5,
         ":where(h6)": theme.typography.h6,
         ":where(ul, ol)": {marginTop: 0, marginBottom: "1rem", paddingLeft: "2rem"},
+        ":where(ol ol, ul ul, ol ul, ul ol)": {marginBottom: 0},
+        ":where(dl)": {marginTop: 0, marginBottom: "1rem"},
+        ":where(dt)": {fontWeight: 700},
+        ":where(dd)": {marginBottom: "0.5rem", marginLeft: 0},
         ":where(small)": {fontSize: "0.875em"},
         ":where(code)": {fontSize: "0.875em", color: "#d63384", wordWrap: "break-word"},
+        ":where(pre)": {
+          display: "block",
+          marginTop: 0,
+          marginBottom: "1rem",
+          overflow: "auto",
+          fontSize: "0.875em",
+          fontFamily: "monospace",
+          backgroundColor: "whitesmoke",
+          padding: 15,
+          outline: "lightgray solid 1px",
+        },
+        ":where(pre code)": {fontSize: "inherit", color: "inherit", wordBreak: "normal"},
         ":where(hr)": {
           margin: "1rem 0",
           color: "inherit",
@@ -132,6 +164,7 @@ const theme = createBaseTheme({
           opacity: 0.25,
           height: 1,
         },
+        ...bootstrapUtilities,
       }),
     },
     MuiLink: {
@@ -148,6 +181,11 @@ const theme = createBaseTheme({
             color: HTCONDOR_RED,
           },
         },
+      },
+    },
+    MuiTypography: {
+      styleOverrides: {
+        paragraph: {marginBottom: "1rem"},
       },
     },
     MuiButtonBase: {
@@ -226,6 +264,15 @@ const theme = createBaseTheme({
         },
       },
     },
+    MuiCardContent: {
+      styleOverrides: {
+        // Bootstrap's `.card-body`.
+        root: {
+          padding: "1rem",
+          "&:last-child": {paddingBottom: "1rem"},
+        },
+      },
+    },
     MuiCard: {
       defaultProps: {
         variant: "outlined",
@@ -234,6 +281,15 @@ const theme = createBaseTheme({
         root: {
           borderRadius: "0.25rem",
           borderColor: "#4E4E50",
+          overflowWrap: "break-word",
+        },
+      },
+    },
+    MuiCollapse: {
+      styleOverrides: {
+        // Bootstrap's `.collapse:not(.show)`: a closed section takes no space.
+        hidden: {
+          display: "none",
         },
       },
     },

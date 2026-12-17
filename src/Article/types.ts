@@ -31,6 +31,8 @@ export interface ArticleData {
   banner_alt?: string;
   /** Absolute URL of the canonical copy, for `<link rel="canonical">` and attribution. */
   canonical_url?: string;
+  /** URL of a page the article is about, shown as its "Associated Link". */
+  link?: string;
 }
 
 /** An article plus the fields derived from its location in the repository. */

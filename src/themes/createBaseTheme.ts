@@ -25,6 +25,12 @@ interface BaseThemeConfig {
   breakpoints?: ThemeOptions["breakpoints"];
   /** Spacing unit or function; MUI's 8px when left out. */
   spacing?: ThemeOptions["spacing"];
+  /**
+   * Scale the heading variants down on narrow screens with MUI's
+   * `responsiveFontSizes`. On by default; turn it off when the typography
+   * supplies its own responsive sizes.
+   */
+  responsiveFontSizes?: boolean;
 }
 
 /**
@@ -40,34 +46,34 @@ export function createBaseTheme({
   components,
   breakpoints,
   spacing,
+  responsiveFontSizes: responsive = true,
 }: BaseThemeConfig): Theme {
   const heading = (fontWeight: number) =>
     headingFontFamily ? {fontFamily: headingFontFamily, fontWeight} : {fontWeight};
 
-  return responsiveFontSizes(
-    createTheme({
-      palette,
-      ...(breakpoints ? {breakpoints} : {}),
-      ...(spacing !== undefined ? {spacing} : {}),
-      typography: {
-        h1: heading(500),
-        h2: heading(500),
-        h3: heading(500),
-        h4: heading(700),
-        h5: heading(700),
-        h6: heading(700),
-        fontFamily: [bodyFontFamily, ...FONT_FALLBACK].filter(Boolean).join(","),
-        ...typography,
-      },
-      components: {
-        MuiLink: {
-          defaultProps: {
-            component: Link,
-          },
+  const theme = createTheme({
+    palette,
+    ...(breakpoints ? {breakpoints} : {}),
+    ...(spacing !== undefined ? {spacing} : {}),
+    typography: {
+      h1: heading(500),
+      h2: heading(500),
+      h3: heading(500),
+      h4: heading(700),
+      h5: heading(700),
+      h6: heading(700),
+      fontFamily: [bodyFontFamily, ...FONT_FALLBACK].filter(Boolean).join(","),
+      ...typography,
+    },
+    components: {
+      MuiLink: {
+        defaultProps: {
+          component: Link,
         },
-        ...components,
       },
-    }),
-    {factor: 2}
-  )
+      ...components,
+    },
+  });
+
+  return responsive ? responsiveFontSizes(theme, {factor: 2}) : theme;
 }

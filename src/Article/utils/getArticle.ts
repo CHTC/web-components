@@ -39,6 +39,7 @@ export async function getArticle(
     banner_src: data.banner_src as string | undefined,
     banner_alt: data.banner_alt as string | undefined,
     canonical_url: data.canonical_url as string | undefined,
+    link: data.link as string | undefined,
   };
 }
 

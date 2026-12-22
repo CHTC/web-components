@@ -1,14 +1,15 @@
 import type { Preview } from "@storybook/nextjs";// .storybook/preview.js
 import { CssBaseline, ThemeProvider } from '@mui/material';
 import { withThemeFromJSXProvider } from '@storybook/addon-themes';
-import { pelicanTheme, osgTheme, chtcTheme } from '../src/themes';
+import { pelicanTheme, osgTheme, chtcTheme, htcondorTheme } from '../src/themes';
 
 const decorators = [
   withThemeFromJSXProvider({
     themes: {
       pelican: pelicanTheme,
       osg: osgTheme,
-      chtc: chtcTheme
+      chtc: chtcTheme,
+      htcondor: htcondorTheme
     },
     defaultTheme: 'osg',
     Provider: ThemeProvider,

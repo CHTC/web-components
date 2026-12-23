@@ -1,7 +1,5 @@
 'use client'
 
-import Link from "next/link";
-
 import {createBaseTheme} from "../createBaseTheme";
 import {rhd, rht} from "./fonts"
 
@@ -16,13 +14,6 @@ const theme = createBaseTheme({
   },
   headingFontFamily: rhd.style.fontFamily,
   bodyFontFamily: rht.style.fontFamily,
-  components: {
-    MuiButtonBase: {
-      defaultProps: {
-        LinkComponent: Link,
-      }
-    }
-  },
 })
 
 export default theme;
